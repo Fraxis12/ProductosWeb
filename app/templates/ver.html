@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Ver Producto - Gestión de Productos{% endblock %}
+
+{% block content %}
+<div class="product-detail-container">
+    <a href="{{ url_for('producto.index') }}" class="btn-back">← Volver al Catálogo</a>
+    
+    <div class="product-detail">
+        <div class="detail-header">
+            <h1>{{ producto.nombre }}</h1>
+            <span class="detail-id">Producto #{{ producto.id }}</span>
+        </div>
+
+        <div class="detail-content">
+            <div class="detail-section">
+                <h3>📖 Descripción</h3>
+                <p class="detail-description">
+                    {{ producto.descripcion if producto.descripcion else 'Sin descripción disponible en este momento' }}
+                </p>
+            </div>
+
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <label>💰 Precio Unitario</label>
+                    <div class="detail-value price">${{ "%.2f"|format(producto.precio) }}</div>
+                </div>
+
+                <div class="detail-item">
+                    <label>📦 Inventario</label>
+                    <div class="detail-value {% if producto.stock > 0 %}in-stock{% else %}out-stock{% endif %}">
+                        {{ producto.stock }} unid.
+                        {% if producto.stock > 20 %}
+                            <span class="badge badge-success">✅ Disponible</span>
+                        {% elif producto.stock > 0 %}
+                            <span class="badge badge-warning">⚠️ Bajo Stock</span>
+                        {% else %}
+                            <span class="badge badge-danger">❌ Agotado</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="detail-item">
+                    <label>🏷️ Código</label>
+                    <div class="detail-value">#{{ producto.id }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-actions">
+            <a href="{{ url_for('producto.editar', producto_id=producto.id) }}" class="btn btn-warning btn-large">
+                ✏️ Editar Producto
+            </a>
+            <form method="POST" action="{{ url_for('producto.eliminar', producto_id=producto.id) }}" 
+                  class="form-delete" onsubmit="return confirm('¿Eliminar este producto? ⚠️ Esta acción no se puede deshacer.');">
+                <button type="submit" class="btn btn-danger btn-large">🗑️ Eliminar</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

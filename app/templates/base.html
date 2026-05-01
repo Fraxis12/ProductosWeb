@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestión de Productos{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="{{ url_for('producto.index') }}" class="navbar-brand">
+                <span class="brand-icon">�️</span> 
+                <span>Tienda Premium</span>
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="{{ url_for('producto.index') }}" class="nav-link">📊 Productos</a></li>
+                <li><a href="{{ url_for('producto.crear') }}" class="nav-link btn-crear">➕ Nuevo Producto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <span>
+                            {% if category == 'success' %}✅{% else %}⚠️{% endif %}
+                            {{ message }}
+                        </span>
+                        <span class="alert-close" onclick="this.parentElement.style.display='none';">&times;</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>🏪 Gestión de Productos - Sistema MVC con Flask & MySQL</p>
+            <p>© 2026 - Desarrollado con tecnología moderna</p>
+        </div>
+    </footer>
+</body>
+</html>

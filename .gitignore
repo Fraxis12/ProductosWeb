@@ -1,0 +1,51 @@
+# Entorno virtual
+venv/
+env/
+ENV/
+.venv
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# Archivo de configuración local
+config_local.py
+
+# Logs
+*.log
+logs/
+
+# Directorio de base de datos
+mysql/
+
+# Archivos temporales
+*.tmp
+*.bak
+*.orig

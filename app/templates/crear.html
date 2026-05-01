@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Crear Producto - Gestión de Productos{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h1>✨ Nuevo Producto</h1>
+        <p>Completa los detalles para agregar un nuevo artículo a tu tienda</p>
+    </div>
+
+    <form method="POST" class="product-form">
+        <div class="form-group">
+            <label for="nombre">📝 Nombre del Producto *</label>
+            <input type="text" id="nombre" name="nombre" required 
+                   maxlength="100" placeholder="Ej: MacBook Pro M2 Pro"
+                   value="{{ form_data.get('nombre', '') if form_data else '' }}"
+                   class="form-control">
+            <small>Máximo 100 caracteres</small>
+        </div>
+
+        <div class="form-group">
+            <label for="descripcion">📄 Descripción</label>
+            <textarea id="descripcion" name="descripcion" 
+                      placeholder="Describe características, materiales, especificaciones, etc..." rows="4"
+                      class="form-control">{{ form_data.get('descripcion', '') if form_data else '' }}</textarea>
+            <small>Información que ayude a tus clientes a elegir</small>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="precio">💵 Precio Unit. *</label>
+                <div class="input-group">
+                    <span class="input-prefix">$</span>
+                    <input type="number" id="precio" name="precio" required 
+                           min="0" step="0.01" placeholder="0.00"
+                           value="{{ form_data.get('precio', '') if form_data else '' }}"
+                           class="form-control">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="stock">📦 Stock Inicial *</label>
+                <div class="input-group">
+                    <input type="number" id="stock" name="stock" required 
+                           min="0" step="1" placeholder="0"
+                           value="{{ form_data.get('stock', '') if form_data else '' }}"
+                           class="form-control">
+                    <span class="input-suffix">unidades</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success btn-large">
+                ✅ Crear Producto
+            </button>
+            <a href="{{ url_for('producto.index') }}" class="btn btn-secondary btn-large">
+                ❌ Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

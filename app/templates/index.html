@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Productos - Gestión de Productos{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>� Catálogo de Productos</h1>
+    <p class="subtitle">Administra tu tienda de forma moderna y eficiente</p>
+</div>
+
+{% if productos %}
+    <div class="products-container">
+        {% for producto in productos %}
+            <div class="product-card">
+                <div class="product-header">
+                    <div>
+                        <h3>{{ producto.nombre }}</h3>
+                        <p class="product-description">{{ producto.descripcion if producto.descripcion else 'Sin descripción' }}</p>
+                    </div>
+                    <span class="product-id">#{{ producto.id }}</span>
+                </div>
+                
+                <div class="product-info">
+                    <div class="info-item">
+                        <span class="info-label">💰 Precio</span>
+                        <span class="info-value price">${{ "%.2f"|format(producto.precio) }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">📦 Stock</span>
+                        <span class="info-value {% if producto.stock > 0 %}in-stock{% else %}out-stock{% endif %}">
+                            {{ producto.stock }} unid.
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="product-actions">
+                    <a href="{{ url_for('producto.ver', producto_id=producto.id) }}" class="btn btn-info">
+                        👁️ Ver
+                    </a>
+                    <a href="{{ url_for('producto.editar', producto_id=producto.id) }}" class="btn btn-warning">
+                        ✏️ Editar
+                    </a>
+                    <form method="POST" action="{{ url_for('producto.eliminar', producto_id=producto.id) }}" 
+                          class="form-delete" onsubmit="return confirm('¿Eliminar este producto? ⚠️');">
+                        <button type="submit" class="btn btn-danger">🗑️ Eliminar</button>
+                    </form>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📭</div>
+        <h2>Sin productos en tu tienda</h2>
+        <p>¡Comienza agregando tu primer producto ahora!</p>
+        <a href="{{ url_for('producto.crear') }}" class="btn btn-primary btn-large">
+            ➕ Agregar Primer Producto
+        </a>
+    </div>
+{% endif %}
+{% endblock %}

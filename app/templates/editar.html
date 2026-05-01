@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Producto - Gestión de Productos{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h1>🔄 Actualizar Producto</h1>
+        <p>Modifica los detalles del producto #{{ producto.id }}</p>
+    </div>
+
+    <form method="POST" class="product-form">
+        <div class="form-group">
+            <label for="nombre">📝 Nombre del Producto *</label>
+            <input type="text" id="nombre" name="nombre" required 
+                   maxlength="100" placeholder="Ej: MacBook Pro M2 Pro"
+                   value="{% if form_data %}{{ form_data.get('nombre', '') }}{% else %}{{ producto.nombre }}{% endif %}"
+                   class="form-control">
+            <small>Máximo 100 caracteres</small>
+        </div>
+
+        <div class="form-group">
+            <label for="descripcion">📄 Descripción</label>
+            <textarea id="descripcion" name="descripcion" 
+                      placeholder="Describe características, materiales, especificaciones, etc..." rows="4"
+                      class="form-control">{% if form_data %}{{ form_data.get('descripcion', '') }}{% else %}{{ producto.descripcion }}{% endif %}</textarea>
+            <small>Información que ayude a tus clientes a elegir</small>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="precio">💵 Precio Unit. *</label>
+                <div class="input-group">
+                    <span class="input-prefix">$</span>
+                    <input type="number" id="precio" name="precio" required 
+                           min="0" step="0.01" placeholder="0.00"
+                           value="{% if form_data %}{{ form_data.get('precio', '') }}{% else %}{{ producto.precio }}{% endif %}"
+                           class="form-control">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="stock">📦 Stock Disponible *</label>
+                <div class="input-group">
+                    <input type="number" id="stock" name="stock" required 
+                           min="0" step="1" placeholder="0"
+                           value="{% if form_data %}{{ form_data.get('stock', '') }}{% else %}{{ producto.stock }}{% endif %}"
+                           class="form-control">
+                    <span class="input-suffix">unidades</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success btn-large">
+                ✅ Guardar Cambios
+            </button>
+            <a href="{{ url_for('producto.index') }}" class="btn btn-secondary btn-large">
+                ❌ Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}
